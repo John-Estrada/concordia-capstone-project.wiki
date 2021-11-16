@@ -3,7 +3,7 @@
 ## Techonologies
 
 ## API documentation
-GET /api/get_generic
+GET /api/generic
 | Attribute | Type | Required | Description |
 | --------- | ---- | -------- | ----------- | 
 | sensor    | String | Yes | The type of sensor | 
