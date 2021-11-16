@@ -1,8 +1,7 @@
-# Server
+# Techonologies
 
-## Techonologies
-
-## API documentation
+# API documentation
+## Get data from a generic sensor type
 GET /api/generic
 | Attribute | Type | Required | Description |
 | --------- | ---- | -------- | ----------- | 
@@ -22,8 +21,20 @@ Example Output:
 }
 ```
 
-POST /api/add_device
+## Generate a key for a new device
+POST /api/new_device
 | Attribute | Type | Required | Description |
 | ----------| -------| -------- | ----------- | 
-| Device ID | int | yes | device id | 
+
+```
+curl -X POST http://localhost:8000/api/new_device
+```
+
+Example Output: 
+```
+{
+    "id": "123",
+    "key": "xhRqI6uA8RLbgC6c5ipb92O_PAP2aOEnzG-CY85b8Go"
+}
+```
 
