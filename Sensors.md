@@ -1,7 +1,12 @@
 # Sensors
+## Example Sensor
+### Sensor Type: example
+### Link: www.example.com
+
 ## Temperature
-### Sensor Type: 
-### Link: 
+
 ## Humidity
+
 ## Electroconductivity
+
 ## pH
