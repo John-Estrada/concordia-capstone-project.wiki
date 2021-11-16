@@ -6,7 +6,9 @@
 GET /api/get_generic
 | Attribute | Type | Required | Description |
 | --------- | ---- | -------- | ----------- | 
-| Sensor    | String | Yes | The type of sensor | 
+| sensor    | String | Yes | The type of sensor | 
+| start | integer | Yes | start timestamp (ms) |
+| end | integer | Yes | end timestamp (ms) |
 
 Example Output: 
 ```
