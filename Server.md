@@ -10,6 +10,10 @@ GET /api/generic
 | start | integer | Yes | start timestamp (ms) |
 | end | integer | Yes | end timestamp (ms) |
 
+```
+curl -X GET -F "sensor=temperature" -F "start=1637100935447" -F "end=1637102935447" http://localhost:8000/api/generic
+```
+
 Example Output: 
 ```
 {
