@@ -2,6 +2,7 @@
 ## Example Sensor
 ### Sensor Type: example
 ### Link: www.example.com
+### Description
 
 ## Temperature
 
