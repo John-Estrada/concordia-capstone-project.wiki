@@ -10,15 +10,18 @@ GET /api/generic
 | end | integer | Yes | end timestamp (ms) |
 
 ```
-curl -X GET -F "sensor=temperature" -F "start=1637100935447" -F "end=1637102935447" http://localhost:8000/api/generic
+curl -X GET "http://localhost:8000/api/generic?sensor=temperature&start=1637105911&end=1637158523"
 ```
 
 Example Output: 
 ```
 {
-    "type": "temperature",
-    "values": [19.2, 22.3, 22.1, 20.5]
+    "status": "success", 
+    "results": [["2021-11-17T08:20:37.806Z", "19.50"], ["2021-11-17T08:20:54.473Z", "19.50"], ["2021-11-17T08:20:59.264Z", "19.50"], ["2021-11- 
+    17T09:14:36.066Z", "32.50"]], 
+    "sensor": "temperature"
 }
+
 ```
 
 ## Post data from a generic sensor type 
@@ -30,7 +33,7 @@ POST /api/generic
 
 
 ```
-curl -X POST -F "sensor=temperature" -F "start=1637100935447" -F "end=1637102935447" http://localhost:8000/api/generic
+curl -X POST -F "sensor=temperature" -F "value=32.50" "http://localhost:8000/api/generic"
 ```
 
 ## Generate a key for a new device
