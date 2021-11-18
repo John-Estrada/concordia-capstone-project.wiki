@@ -3,6 +3,7 @@
 # API documentation
 ## Get data from a generic sensor type
 GET /api/generic
+Parameters must be placed in the query string, output is a list of [timestamp, value] pairs with the status of the request and the name of the sensor.
 | Attribute | Type | Required | Description |
 | --------- | ---- | -------- | ----------- | 
 | sensor    | String | Yes | The type of sensor | 
@@ -26,6 +27,7 @@ Example Output:
 
 ## Post data from a generic sensor type 
 POST /api/generic
+Parameters are sent as form values. 
 | Attribute | Type | Required | Description |
 | --------- | ---- | -------- | ----------- | 
 | sensor    | String | Yes | The type of sensor | 
