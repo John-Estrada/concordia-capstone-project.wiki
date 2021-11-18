@@ -55,3 +55,13 @@ Example Output:
 }
 ```
 
+## Post target value for a given parameter (for example temperature, pH, motor on/off)
+POST /api/target
+| Attribute | Type | Required | Description | 
+| -- | -- | -- | --|
+| value_type | String | Yes | which value you want to change | 
+| value | float | Yes | The new target value | 
+
+```
+curl -X POST -F "value_type=motor_speed" -F "value=1.0" http://localhost:8000/api/target
+```
