@@ -57,6 +57,7 @@ Example Output:
 
 ## Post target value for a given parameter (for example temperature, pH, motor on/off)
 POST /api/target
+For user to set the target value that they want, e.g. set the speed of a motor, target temperature, pump speed, etc.
 | Attribute | Type | Required | Description | 
 | -- | -- | -- | --|
 | value_type | String | Yes | which value you want to change | 
@@ -65,3 +66,11 @@ POST /api/target
 ```
 curl -X POST -F "value_type=motor_speed" -F "value=1.0" http://localhost:8000/api/target
 ```
+
+## Get target value for a given parameter
+GET /api/target
+For the arduino to update target values for a given parameter, e.g. see that the user has updated the target motor speed, temperature, etc.
+| Attribute | Type | Required | Description | 
+| -- | -- | -- | -- |
+| sensor | String | Yes | the sensor you want the value for |
+|
