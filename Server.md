@@ -2,41 +2,57 @@
 
 # API documentation
 ## Get data from a generic sensor type
-GET /api/generic
+GET /api/data/generic
 Parameters must be placed in the query string, output is a list of [timestamp, value] pairs with the status of the request and the name of the sensor.
+Input:
 | Attribute | Type | Required | Description |
 | --------- | ---- | -------- | ----------- | 
 | sensor    | String | Yes | The type of sensor | 
 | start | integer | Yes | start timestamp (ms) |
 | end | integer | Yes | end timestamp (ms) |
+| device_id | int | yes | id of the device |
+| device_name | string | yes | unique name of the device
+
+Output: json
+| Attribute | Type |
+| - | - |
+| values | List [[timestamp (int), value (float)]]
+| sensor | string |
+| device_id | int |
+| device_name | string |
+
 
 ```
-curl -X GET "http://localhost:8000/api/generic?sensor=temperature&start=1637105911&end=1637158523"
+curl -X GET "http://localhost:8000/api/data/generic?sensor=temperature&start=1637105911&end=1637158523&device_id=6&device_name=concordia_greenhouse"
 ```
 
 Example Output: 
 ```
 {
-    "status": "success", 
-    "results": [["2021-11-17T08:20:37.806Z", "19.50"], ["2021-11-17T08:20:54.473Z", "19.50"], ["2021-11-17T08:20:59.264Z", "19.50"], ["2021-11- 
-    17T09:14:36.066Z", "32.50"]], 
-    "sensor": "temperature"
+    values: [[111, 19.2], [112, 20.5], [118, 20.2]],
+    sensor: temperature,
+    device_id: 6,
+    device_name: "concordia_greenhouse",
 }
 
 ```
 
 ## Post data from a generic sensor type 
-POST /api/generic
+POST /api/data/generic
 Parameters are sent as form values. 
+Input: 
 | Attribute | Type | Required | Description |
 | --------- | ---- | -------- | ----------- | 
 | sensor    | String | Yes | The type of sensor | 
 | value | float | Yes | value |
+| timestamp | int | yes | time the data was collected (in milliseconds) |
+| device_id | int | yes | id of the device reporting the data |
+| device_name | string | yes | unique name of the device |
 
-
-```
-curl -X POST -F "sensor=temperature" -F "value=32.50" "http://localhost:8000/api/generic"
-```
+Output: 
+| Attribute | Type |
+| - | - |
+| status | string |
 
 ## Generate a key for a new device
 POST /api/new_device
@@ -56,21 +72,24 @@ Example Output:
 ```
 
 ## Post target value for a given parameter (for example temperature, pH, motor on/off)
-POST /api/target
+POST /api/target/generic
 For user to set the target value that they want, e.g. set the speed of a motor, target temperature, pump speed, etc.
 | Attribute | Type | Required | Description | 
 | -- | -- | -- | --|
-| value_type | String | Yes | which value you want to change | 
+| type | String | Yes | which value you want to change | 
 | value | float | Yes | The new target value | 
+| device_id | int | yes | the unique id of the device this parameter is for |
+| device_name | string | yes | the unique name of the device this is for |
 
 ```
-curl -X POST -F "value_type=motor_speed" -F "value=1.0" http://localhost:8000/api/target
+curl -X POST -F "type=motor_speed" -F "value=1.0" -F "device_id=6" -F "device_name=concordia_greenhouse" "http://localhost:8000/api/target"
 ```
 
 ## Get target value for a given parameter
-GET /api/target
+GET /api/target/generic
 For the arduino to update target values for a given parameter, e.g. see that the user has updated the target motor speed, temperature, etc.
 | Attribute | Type | Required | Description | 
 | -- | -- | -- | -- |
 | sensor | String | Yes | the sensor you want the value for |
-|
+| device_id | int | yes | |
+| device_name | string | yes | |
