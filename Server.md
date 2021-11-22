@@ -113,6 +113,7 @@ Input:
 
 Output: json 
 | Attribute | Type |
+|-|-|
 | status | string |
 | device_id | int |
 | device_name | string |
