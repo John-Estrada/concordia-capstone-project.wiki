@@ -103,12 +103,14 @@ Input:
 
 Output: 
 | Attribute | Type |
+|-|-|
 | Devices | List \[\[device_name, device_id\]\] |
 
 ## Post a new device
 POST /api/devices
 Input: 
 | Attribute | Type | Required |
+|-|-|-|
 | device_name | string | Yes |
 
 Output: json 
