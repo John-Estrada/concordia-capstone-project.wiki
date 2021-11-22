@@ -16,7 +16,7 @@ Input:
 Output: json
 | Attribute | Type |
 | - | - |
-| values | List [[timestamp (int), value (float)]]
+| values | List \[\[timestamp (int), value (float)\]\]
 | sensor | string |
 | device_id | int |
 | device_name | string |
@@ -93,3 +93,27 @@ For the arduino to update target values for a given parameter, e.g. see that the
 | sensor | String | Yes | the sensor you want the value for |
 | device_id | int | yes | |
 | device_name | string | yes | |
+
+## Get a list of available devices
+GET /api/devices
+For the user to see what devices are available
+Input: 
+|Attribute|Type|Required|Description|
+|-|-|-|-|
+
+Output: 
+| Attribute | Type |
+| Devices | List \[\[device_name, device_id\]\] |
+
+## Post a new device
+POST /api/devices
+Input: 
+| Attribute | Type | Required |
+| device_name | string | Yes |
+
+Output: json 
+| Attribute | Type |
+| status | string |
+| device_id | int |
+| device_name | string |
+| key | AES key |
