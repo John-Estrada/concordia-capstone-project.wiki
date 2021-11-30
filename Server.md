@@ -1,10 +1,19 @@
 # Techonologies
 
+## Django
+
+## Arduino
+
 # API documentation
+
 ## Get data from a generic sensor type
+
 GET /api/data/generic
-Parameters must be placed in the query string, output is a list of [timestamp, value] pairs with the status of the request and the name of the sensor.
-Input:
+
+For the user to view data stored on the server
+
+Input: urlencoded
+
 | Attribute | Type | Required | Description |
 | --------- | ---- | -------- | ----------- | 
 | sensor    | String | Yes | The type of sensor | 
@@ -14,6 +23,7 @@ Input:
 | device_name | string | yes | unique name of the device
 
 Output: json
+
 | Attribute | Type |
 | - | - |
 | values | List \[\[timestamp (int), value (float)\]\]
@@ -21,6 +31,7 @@ Output: json
 | device_id | int |
 | device_name | string |
 
+Example Input: 
 
 ```
 curl -X GET "http://localhost:8000/api/data/generic?sensor=temperature&start=1637105911&end=1637158523&device_id=6&device_name=concordia_greenhouse"
@@ -38,8 +49,11 @@ Example Output:
 ```
 
 ## Post data from a generic sensor type 
+
 POST /api/data/generic
-Parameters are sent as form values. 
+
+For the arduino to send generic data to the server
+
 Input: 
 | Attribute | Type | Required | Description |
 | --------- | ---- | -------- | ----------- | 
@@ -53,6 +67,216 @@ Output:
 | Attribute | Type |
 | - | - |
 | status | string |
+
+# Get data from the pH sensor
+
+GET /api/data/ph
+
+Input: urlencoded
+
+| Attribute | Type | Required | Description |
+| - | - | - | - |
+| start | int (timestamp) | yes | timestamp in ms |
+| end | int (timestamp) | yes | timestamp in ms |
+| device_id | string | yes | unique device id |
+| device_name | string | yes | unique device id |
+
+Output: json 
+| Attribute | Type | Required | Description |
+| - | - | - | - |
+| values | list [timestamp (int), value (float)] | 
+| sensor | string | 
+| device_id | int |
+| device_name | string |
+
+# Post data from the pH sensor
+
+POST /api/data/ph
+
+For the arduino to send data to the server
+
+Input: urlencoded
+
+| Attribute | Type | Required | Description |
+| - | - | - | - |
+| value | float | yes | |
+| timestamp | int | yes | timestamp in ms |
+| device_id | int | yes | unique device id |
+| device name | string | yes | unique device name |
+
+Output: json 
+
+| Attribute | Type | 
+| - | - |
+| success status | string |
+
+# Get data from the conductivity sensor
+
+GET /api/data/conductivity
+
+Input: urlencoded
+
+| Attribute | Type | Required | Description |
+| - | - | - | - |
+| start | int (timestamp) | yes | timestamp in ms |
+| end | int (timestamp) | yes | timestamp in ms |
+| device_id | string | yes | unique device id |
+| device_name | string | yes | unique device id |
+
+Output: json 
+| Attribute | Type | Required | Description |
+| - | - | - | - |
+| values | list [timestamp (int), value (float)] | 
+| sensor | string | 
+| device_id | int |
+| device_name | string |
+
+# Post data from the conductivity sensor
+
+POST /api/data/conductivity
+
+For the arduino to send data to the server
+
+Input: urlencoded
+
+| Attribute | Type | Required | Description |
+| - | - | - | - |
+| value | float | yes | |
+| timestamp | int | yes | timestamp in ms |
+| device_id | int | yes | unique device id |
+| device name | string | yes | unique device name |
+
+Output: json 
+
+| Attribute | Type | 
+| - | - |
+| success status | string |
+
+# Get data from the temperature sensor
+
+GET /api/data/temperature
+
+Input: urlencoded
+
+| Attribute | Type | Required | Description |
+| - | - | - | - |
+| start | int (timestamp) | yes | timestamp in ms |
+| end | int (timestamp) | yes | timestamp in ms |
+| device_id | string | yes | unique device id |
+| device_name | string | yes | unique device id |
+
+Output: json 
+| Attribute | Type | Required | Description |
+| - | - | - | - |
+| values | list [timestamp (int), value (float)] | 
+| sensor | string | 
+| device_id | int |
+| device_name | string |
+
+# Post data from the temperature sensor
+
+POST /api/data/temperature
+
+For the arduino to send data to the server
+
+Input: urlencoded
+
+| Attribute | Type | Required | Description |
+| - | - | - | - |
+| value | float | yes | |
+| timestamp | int | yes | timestamp in ms |
+| device_id | int | yes | unique device id |
+| device name | string | yes | unique device name |
+
+Output: json 
+
+| Attribute | Type | 
+| - | - |
+| success status | string |
+
+# Get data from the light sensor
+
+GET /api/data/light
+
+Input: urlencoded
+
+| Attribute | Type | Required | Description |
+| - | - | - | - |
+| start | int (timestamp) | yes | timestamp in ms |
+| end | int (timestamp) | yes | timestamp in ms |
+| device_id | string | yes | unique device id |
+| device_name | string | yes | unique device id |
+
+Output: json 
+| Attribute | Type | Required | Description |
+| - | - | - | - |
+| values | list [timestamp (int), value (float)] | 
+| sensor | string | 
+| device_id | int |
+| device_name | string |
+
+# Post data from the light sensor
+
+POST /api/data/light
+
+For the arduino to send data to the server
+
+Input: urlencoded
+
+| Attribute | Type | Required | Description |
+| - | - | - | - |
+| value | float | yes | |
+| timestamp | int | yes | timestamp in ms |
+| device_id | int | yes | unique device id |
+| device name | string | yes | unique device name |
+
+Output: json 
+
+| Attribute | Type | 
+| - | - |
+| success status | string |
+
+# Get data from the humidity sensor
+
+GET /api/data/humidity
+
+Input: urlencoded
+
+| Attribute | Type | Required | Description |
+| - | - | - | - |
+| start | int (timestamp) | yes | timestamp in ms |
+| end | int (timestamp) | yes | timestamp in ms |
+| device_id | string | yes | unique device id |
+| device_name | string | yes | unique device id |
+
+Output: json 
+| Attribute | Type | Required | Description |
+| - | - | - | - |
+| values | list [timestamp (int), value (float)] | 
+| sensor | string | 
+| device_id | int |
+| device_name | string |
+
+# Post data from the humidity sensor
+
+POST /api/data/humidity
+
+For the arduino to send data to the server
+
+Input: urlencoded
+
+| Attribute | Type | Required | Description |
+| - | - | - | - |
+| value | float | yes | |
+| timestamp | int | yes | timestamp in ms |
+| device_id | int | yes | unique device id |
+| device name | string | yes | unique device name |
+
+Output: json 
+
+| Attribute | Type | 
+| - | - |
+| success status | string |
 
 ## Generate a key for a new device
 POST /api/new_device
@@ -71,32 +295,230 @@ Example Output:
 }
 ```
 
-## Post target value for a given parameter (for example temperature, pH, motor on/off)
-POST /api/target/generic
+## Get target value for a given parameter
+
+GET /api/target/generic
+
+For the arduino to update target values for a given parameter, e.g. see that the user has updated the target motor speed, temperature, etc.
+
+Input: urlencoded
+
+| Attribute | Type | Required | Description | 
+| -- | -- | -- | -- |
+| parameter | String | Yes | the parameter we want a value for |
+| device_id | int | yes | |
+| device_name | string | yes | |
+
+Output: json
+
+| Attribute | Type |
+| - | - |
+| parameter | string |
+| device_id | int |
+| device_name | string |
+| value | float |
+
+## Post target value for temperature
+
+POST /api/target/temperature
+
 For user to set the target value that they want, e.g. set the speed of a motor, target temperature, pump speed, etc.
+
+Input: urlencoded 
+
 | Attribute | Type | Required | Description | 
 | -- | -- | -- | --|
-| type | String | Yes | which value you want to change | 
 | value | float | Yes | The new target value | 
 | device_id | int | yes | the unique id of the device this parameter is for |
 | device_name | string | yes | the unique name of the device this is for |
 
-```
-curl -X POST -F "type=motor_speed" -F "value=1.0" -F "device_id=6" -F "device_name=concordia_greenhouse" "http://localhost:8000/api/target"
-```
+Output: json 
+| Attribute | Type |
+| success status | string |
 
-## Get target value for a given parameter
-GET /api/target/generic
+## Get target value for temperature
+
+GET /api/target/temperature
+
 For the arduino to update target values for a given parameter, e.g. see that the user has updated the target motor speed, temperature, etc.
+
+Input: urlencoded
+
 | Attribute | Type | Required | Description | 
 | -- | -- | -- | -- |
-| sensor | String | Yes | the sensor you want the value for |
 | device_id | int | yes | |
 | device_name | string | yes | |
 
+Output: json
+
+| Attribute | Type |
+| - | - |
+| device_id | int |
+| device_name | string |
+| value | float |
+
+## Post target value for humidity
+
+POST /api/target/humidity
+
+For user to set the target value that they want, e.g. set the speed of a motor, target temperature, pump speed, etc.
+
+Input: urlencoded 
+
+| Attribute | Type | Required | Description | 
+| -- | -- | -- | --|
+| value | float | Yes | The new target value | 
+| device_id | int | yes | the unique id of the device this parameter is for |
+| device_name | string | yes | the unique name of the device this is for |
+
+Output: json 
+| Attribute | Type |
+| success status | string |
+
+## Get target value for humidity
+
+GET /api/target/humidity
+
+For the arduino to update target values for a given parameter, e.g. see that the user has updated the target motor speed, temperature, etc.
+
+Input: urlencoded
+
+| Attribute | Type | Required | Description | 
+| -- | -- | -- | -- |
+| device_id | int | yes | |
+| device_name | string | yes | |
+
+Output: json
+
+| Attribute | Type |
+| - | - |
+| device_id | int |
+| device_name | string |
+| value | float |
+
+## Post target value for light level
+
+POST /api/target/light
+
+For user to set the target value that they want, e.g. set the speed of a motor, target temperature, pump speed, etc.
+
+Input: urlencoded 
+
+| Attribute | Type | Required | Description | 
+| -- | -- | -- | --|
+| value | float | Yes | The new target value | 
+| device_id | int | yes | the unique id of the device this parameter is for |
+| device_name | string | yes | the unique name of the device this is for |
+
+Output: json 
+| Attribute | Type |
+| success status | string |
+
+## Get target value for light level
+
+GET /api/target/light
+
+For the arduino to update target values for a given parameter, e.g. see that the user has updated the target motor speed, temperature, etc.
+
+Input: urlencoded
+
+| Attribute | Type | Required | Description | 
+| -- | -- | -- | -- |
+| device_id | int | yes | |
+| device_name | string | yes | |
+
+Output: json
+
+| Attribute | Type |
+| - | - |
+| device_id | int |
+| device_name | string |
+| value | float |
+
+## Post target value for motor
+
+POST /api/target/motor
+
+For user to set the target value that they want, e.g. set the speed of a motor, target temperature, pump speed, etc.
+
+Input: urlencoded 
+
+| Attribute | Type | Required | Description | 
+| -- | -- | -- | --|
+| value | float | Yes | The new target value | 
+| device_id | int | yes | the unique id of the device this parameter is for |
+| device_name | string | yes | the unique name of the device this is for |
+
+Output: json 
+| Attribute | Type |
+| success status | string |
+
+## Get target value for motor
+
+GET /api/target/motor
+
+For the arduino to update target values for a given parameter, e.g. see that the user has updated the target motor speed, temperature, etc.
+
+Input: urlencoded
+
+| Attribute | Type | Required | Description | 
+| -- | -- | -- | -- |
+| device_id | int | yes | |
+| device_name | string | yes | |
+
+Output: json
+
+| Attribute | Type |
+| - | - |
+| device_id | int |
+| device_name | string |
+| value | float |
+
+## Post target value for depth sensor
+
+POST /api/target/depth
+
+For user to set the target value that they want, e.g. set the speed of a motor, target temperature, pump speed, etc.
+
+Input: urlencoded 
+
+| Attribute | Type | Required | Description | 
+| -- | -- | -- | --|
+| value | float | Yes | The new target value | 
+| device_id | int | yes | the unique id of the device this parameter is for |
+| device_name | string | yes | the unique name of the device this is for |
+
+Output: json 
+| Attribute | Type |
+| success status | string |
+
+## Get target value for depth sensor
+
+GET /api/target/depth
+
+For the arduino to update target values for a given parameter, e.g. see that the user has updated the target motor speed, temperature, etc.
+
+Input: urlencoded
+
+| Attribute | Type | Required | Description | 
+| -- | -- | -- | -- |
+| device_id | int | yes | |
+| device_name | string | yes | |
+
+Output: json
+
+| Attribute | Type |
+| - | - |
+| device_id | int |
+| device_name | string |
+| value | float |
+
 ## Get a list of available devices
+
 GET /api/devices
+
 For the user to see what devices are available
+
 Input: 
 |Attribute|Type|Required|Description|
 |-|-|-|-|
@@ -119,4 +541,21 @@ Output: json
 | status | string |
 | device_id | int |
 | device_name | string |
-| key | AES key |
+| key | AES key |# Techonologies
+
+## Generate a key for a new device
+POST /api/new_device
+| Attribute | Type | Required | Description |
+| ----------| -------| -------- | ----------- | 
+
+```
+curl -X POST -F "sensor=temperature" "value=19.5" http://localhost:8000/api/new_device
+```
+
+Example Output: 
+```
+{
+    "id": "123",
+    "key": "xhRqI6uA8RLbgC6c5ipb92O_PAP2aOEnzG-CY85b8Go"
+}
+```
