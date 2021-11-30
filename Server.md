@@ -68,7 +68,7 @@ Output:
 | - | - |
 | status | string |
 
-# Get data from the pH sensor
+## Get data from the pH sensor
 
 GET /api/data/ph
 
@@ -89,7 +89,7 @@ Output: json
 | device_id | int |
 | device_name | string |
 
-# Post data from the pH sensor
+## Post data from the pH sensor
 
 POST /api/data/ph
 
@@ -110,7 +110,7 @@ Output: json
 | - | - |
 | success status | string |
 
-# Get data from the conductivity sensor
+## Get data from the conductivity sensor
 
 GET /api/data/conductivity
 
@@ -131,7 +131,7 @@ Output: json
 | device_id | int |
 | device_name | string |
 
-# Post data from the conductivity sensor
+## Post data from the conductivity sensor
 
 POST /api/data/conductivity
 
@@ -152,7 +152,7 @@ Output: json
 | - | - |
 | success status | string |
 
-# Get data from the temperature sensor
+## Get data from the temperature sensor
 
 GET /api/data/temperature
 
@@ -173,7 +173,7 @@ Output: json
 | device_id | int |
 | device_name | string |
 
-# Post data from the temperature sensor
+## Post data from the temperature sensor
 
 POST /api/data/temperature
 
@@ -194,7 +194,7 @@ Output: json
 | - | - |
 | success status | string |
 
-# Get data from the light sensor
+## Get data from the light sensor
 
 GET /api/data/light
 
@@ -215,7 +215,7 @@ Output: json
 | device_id | int |
 | device_name | string |
 
-# Post data from the light sensor
+## Post data from the light sensor
 
 POST /api/data/light
 
@@ -236,7 +236,7 @@ Output: json
 | - | - |
 | success status | string |
 
-# Get data from the humidity sensor
+## Get data from the humidity sensor
 
 GET /api/data/humidity
 
@@ -257,7 +257,7 @@ Output: json
 | device_id | int |
 | device_name | string |
 
-# Post data from the humidity sensor
+## Post data from the humidity sensor
 
 POST /api/data/humidity
 
